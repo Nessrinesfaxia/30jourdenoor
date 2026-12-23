@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30 jours de Noor — Calendrier de Ramadan</title>
+<style>
+:root{--ink:#283c32;--green:#365344;--cream:#fbf7ef;--sand:#e9dfcd;--gold:#c5a66c;--muted:#847d70;--white:#fffdf9}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+header{padding:42px 18px 26px;text-align:center;background:radial-gradient(circle at 50% 0,#f1e7d4 0,transparent 58%)}
+.moon{font-size:30px;color:var(--gold)}h1{font-size:clamp(34px,8vw,56px);font-weight:normal;letter-spacing:.02em;margin:8px 0} .sub{font:13px/1.6 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+main{max-width:760px;margin:auto;padding:0 16px 48px}.intro{text-align:center;max-width:520px;margin:0 auto 24px;font-size:17px;line-height:1.55}.progress{background:#eee7da;border-radius:20px;height:8px;overflow:hidden;margin:12px 0 8px}.bar{height:100%;width:0;background:var(--gold);transition:width .3s}.progressline{display:flex;justify-content:space-between;font:12px Arial,sans-serif;color:var(--muted)}
+.calendar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:26px 0}.door{position:relative;min-height:78px;border:1px solid #d8c8a9;border-radius:12px;background:linear-gradient(145deg,#fffdf8,#eee3d0);color:var(--ink);font:26px Georgia,serif;box-shadow:0 3px 0 #d9c9ad;cursor:pointer;transition:transform .15s,background .2s}.door:active{transform:translateY(2px);box-shadow:0 1px 0 #d9c9ad}.door.locked{background:#e8e4dc;color:#a39b8d;border-color:#d6d0c4;box-shadow:0 3px 0 #d2ccc0;cursor:not-allowed}.door.done{background:#dce5d8;border-color:#aabca5;box-shadow:0 3px 0 #b8c8b2}.door .tick{display:block;font:12px Arial,sans-serif;margin-top:3px;color:#365344}.door .lock{display:block;font:12px Arial,sans-serif;margin-top:4px}
+.note{text-align:center;color:var(--muted);font:12px/1.5 Arial,sans-serif}.foot{text-align:center;margin-top:28px;color:var(--muted);font-size:14px}
+.overlay{position:fixed;inset:0;background:#17251dcc;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.overlay.show{display:flex}.modal{width:min(100%,440px);background:var(--white);border:1px solid var(--gold);border-radius:20px;padding:28px 24px;text-align:center;box-shadow:0 18px 60px #0003}.modal .eyebrow{font:11px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}.modal h2{font-size:30px;font-weight:normal;margin:12px 0}.modal p{font-size:17px;line-height:1.6}.encouragement{background:#f4efe5;border-radius:12px;padding:14px;margin:18px 0;font-style:italic}.close,.confirm{border:0;border-radius:24px;padding:12px 20px;background:var(--green);color:white;font:14px Arial,sans-serif;cursor:pointer}.close{background:transparent;color:var(--green);border:1px solid #b7c1b4;margin-left:6px}
+.setup{margin:18px auto 0;max-width:460px;text-align:left;background:#fffdf9;border:1px solid var(--sand);padding:16px;border-radius:14px;font:13px Arial,sans-serif}.setup label{display:block;margin-bottom:8px;color:var(--muted)}.setup input{width:100%;padding:10px;border:1px solid var(--sand);border-radius:8px;font:15px Arial,sans-serif;color:var(--ink)}.setup small{display:block;margin-top:8px;color:var(--muted);line-height:1.45}
+.topbar{max-width:1120px;margin:0 auto;display:flex;justify-content:flex-end;align-items:center;padding:12px 18px 0;position:relative;z-index:3;font-family:Arial,sans-serif}.menu{position:relative}.menu summary{list-style:none;cursor:pointer;border:1px solid #d8c8a9;border-radius:22px;padding:10px 14px;background:#fffdf9;color:var(--ink);font-size:13px}.menu summary::-webkit-details-marker{display:none}.menuitems{position:absolute;right:0;top:44px;width:210px;background:#fffdf9;border:1px solid var(--sand);border-radius:14px;box-shadow:0 12px 30px #0002;padding:8px;display:grid;gap:3px}.menuitems a,.menuitems button{display:block;text-decoration:none;text-align:left;border:0;background:transparent;color:var(--ink);padding:11px;border-radius:8px;font:14px Arial,sans-serif;cursor:pointer}.menuitems a:hover,.menuitems button:hover{background:#f4efe5}.resource{max-width:760px;margin:22px auto;padding:20px;background:#fffdf9;border:1px solid var(--sand);border-radius:16px}.resource h2{font-weight:normal;margin:0 0 8px;font-size:25px}.resource p{font:14px/1.6 Arial,sans-serif;color:var(--muted)}.prayerlist{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0}.prayer{background:#f4efe5;border-radius:10px;padding:12px 6px;text-align:center;font:13px Arial,sans-serif}.prayer strong{display:block;font:16px Georgia,serif;margin-bottom:5px}.tag{display:inline-block;background:#e8eee5;color:#365344;border-radius:20px;padding:6px 10px;font:12px Arial,sans-serif}.actionlink{display:inline-block;background:var(--green);color:white;text-decoration:none;border-radius:22px;padding:11px 16px;font:13px Arial,sans-serif}.stylechoices{display:flex;gap:8px;flex-wrap:wrap}.stylechoices button{border:1px solid var(--sand);background:#fff;border-radius:20px;padding:9px 12px;color:var(--ink);cursor:pointer;font:13px Arial,sans-serif}.stylechoices button[aria-pressed=true]{background:var(--green);color:white}.resourcegrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.resourcegrid .resource{width:100%;margin:0}.dailyquote{font-size:20px!important;color:var(--ink)!important;font-family:Georgia,serif!important;font-style:italic}.sectionhint{font:12px/1.5 Arial,sans-serif;color:var(--muted)}html{scroll-behavior:smooth}body[data-theme='night']{--ink:#f3ead8;--green:#d5bd8b;--cream:#17251f;--sand:#405247;--gold:#d5bd8b;--muted:#c0b7a7;--white:#23362d}body[data-theme='night'] .door{background:#30483b;color:#f3ead8;border-color:#8e805e;box-shadow:0 3px 0 #17251f}body[data-theme='night'] .door.locked{background:#27352e;color:#a6aa9f}body[data-theme='night'] .door.done{background:#526b55}body[data-theme='night'] .resource,body[data-theme='night'] .menuitems,body[data-theme='night'] .menu summary{background:#23362d;color:#f3ead8}body[data-theme='night'] .prayer{background:#30483b}body[data-theme='night'] header{background:radial-gradient(circle at 50% 0,#34483b 0,transparent 58%)}
+@media(min-width:600px){.calendar{gap:14px}.door{min-height:100px;font-size:30px}}@media(max-width:600px){.resourcegrid{grid-template-columns:1fr}.prayerlist{grid-template-columns:repeat(3,1fr)}.topbar{padding-top:10px}}@media(max-width:360px){.calendar{gap:7px}.door{min-height:65px;font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar"><details class="menu"><summary>☰ Explorer le site</summary>```html
+<nav class="menuitems" aria-label="Navigation principale">
+<a href="#calendarTitle">🌙 Calendrier</a>
+<a href="#prieres">🕌 Prières</a>
+<a href="#dhikr">📿 Dhikr</a>
+<a href="#coran">📖 Le Coran</a>
+<a href="#ablutions">💧 Les ablutions</a>
+<a href="#douas">🤲 Les invocations</a>
+<a href="#mosquees">📍 Mosquées</a>
+<a href="#citation">✨ Citation du jour</a>
+<a href="#notifications">🔔 Notifications</a>
+<a href="#apparence">🎨 Changer le style</a>
+</nav>
+```</details></div>
+<header><div class="moon">☾ ✧</div><h1>30 jours de Noor</h1><div class="sub">Un jour · un rappel · une lumière</div></header>
+<main>
+<p class="intro">Trente petites étapes pour nourrir ta foi, prendre un moment pour toi et avancer avec douceur pendant Ramadan.</p>
+<div class="progressline"><span id="progressText">0 surprise découverte</span><span>30 jours</span></div><div class="progress"><div class="bar" id="bar"></div></div>
+<h2 id="calendarTitle" style="text-align:center;font-weight:normal;font-size:25px">Ton calendrier de Ramadan</h2><div class="calendar" id="calendar" aria-label="Calendrier de Ramadan"></div>
+<p class="note">Les numéros sont mélangés : cherche la case du jour. Les prochaines surprises restent fermées.</p>
+<div class="setup"><label for="startDate">Date de début du Ramadan (à confirmer selon l'annonce locale)</label><input id="startDate" type="date"><small>Cette version est une maquette de démonstration. La date peut être ajustée ici. Pour un vrai site public, le verrouillage devra être vérifié par un serveur afin d'éviter le contournement par changement de date ou de navigateur.</small></div>
+<p class="foot">Qu'Allah accepte tes efforts et tes intentions. 🤍</p>
+<h2>🕌 Les prières</h2><p>Retrouve les cinq prières q<section class="resource" id="prieres">
+  <h2>🕌 Les horaires de prière</h2>
+  <p>Choisis ta ville ou autorise la localisation automatique.</p>
+
+  <button type="button" class="actionlink" id="localiserPrieres">
+    📍 Me localiser automatiquement
+  </button>
+
+  <div class="setup">
+    <label for="villePrieres">Ou indique ta ville :</label>
+    <input id="villePrieres" type="text" placeholder="Ex. Charleroi">
+    <button type="button" class="actionlink" id="chercherPrieres" style="margin-top:10px">
+      Rechercher les horaires
+    </button>
+  </div>
+<div class="setup">
+  <label for="methodePriere">Méthode de calcul :</label>
+  <select id="methodePriere">
+    <option value="3" selected>Muslim World League</option>
+    <option value="2">ISNA</option>
+    <option value="4">Umm Al-Qura</option>
+    <option value="5">Egyptian General Authority</option>
+    <option value="1">Université des sciences islamiques de Karachi</option>
+  </select>
+</div>
+  <p id="statutPrieres" class="sectionhint">Aucune ville sélectionnée.</p>
+
+  <div class="prayerlist">
+    <div class="prayer"><strong>Fajr</strong><span id="heureFajr">—</span></div>
+    <div class="prayer"><strong>Dohr</strong><span id="heureDhuhr">—</span></div>
+    <div class="prayer"><strong>Asr</strong><span id="heureAsr">—</span></div>
+    <div class="prayer"><strong>Maghrib</strong><span id="heureMaghrib">—</span></div>
+    <div class="prayer"><strong>Isha</strong><span id="heureIsha">—</span></div>
+  </div>
+
+  <p class="sectionhint">
+    Les horaires sont calculés selon la localisation et une méthode de calcul.
+    Ils peuvent différer de ceux de ta mosquée.
+  </p>
+</section><section class="resource" id="douas">
+  <h2>🤲 Les invocations</h2>
+  <p>Quelques invocations à apprendre et à réciter au quotidien.</p>
+
+  <div class="sectionhint">
+    <details>
+      <summary>🌅 Invocations du matin et du soir</summary>
+      <h4>Une invocation de protection</h4>
+      <p dir="rtl" lang="ar">بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ</p>
+      <p><strong>Phonétique :</strong> Bismillahi-l-ladhi la yadurru ma'a-smihi shay'un fil-ardi wa la fis-sama'i wa huwa-s-Sami'u-l-'Alim.</p>
+      <p><strong>Traduction :</strong> Au nom d'Allah, avec le nom duquel rien ne peut nuire sur terre ni dans le ciel. Il est Celui qui entend tout et sait tout.</p>
+    </details>
+  </div>
+
+  <div class="sectionhint">
+    <details>
+      <summary>🍽️ Avant et après le repas</summary>
+      <h4>Avant de manger</h4>
+      <p dir="rtl" lang="ar">بِسْمِ اللَّهِ</p>
+      <p><strong>Phonétique :</strong> Bismillah.</p>
+      <p><strong>Traduction :</strong> Au nom d'Allah.</p>
+
+      <h4>Après avoir mangé</h4>
+      <p dir="rtl" lang="ar">الْحَمْدُ لِلَّهِ</p>
+      <p><strong>Phonétique :</strong> Al-hamdulillah.</p>
+      <p><strong>Traduction :</strong> Louange à Allah.</p>
+    </details>
+  </div>
+
+  <div class="sectionhint">
+    <details>
+      <summary>🌙 Avant de dormir</summary>
+      <p dir="rtl" lang="ar">بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا</p>
+      <p><strong>Phonétique :</strong> Bismika Allahumma amutu wa ahya.</p>
+      <p><strong>Traduction :</strong> En Ton nom, ô Allah, je meurs et je vis.</p>
+    </details>
+  </div>
+
+  <div class="sectionhint">
+    <details>
+      <summary>💧 Après les ablutions</summary>
+      <p dir="rtl" lang="ar">أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ</p>
+      <p><strong>Phonétique :</strong> Ash-hadu an la ilaha illa Allah wahdahu la sharika lah, wa ash-hadu anna Muhammadan abduhu wa rasuluh.</p>
+      <p><strong>Traduction :</strong> J'atteste qu'il n'y a aucune divinité digne d'adoration sauf Allah, seul, sans associé, et j'atteste que Muhammad est Son serviteur et Son messager.</p>
+    </details>
+  </div>
+</section><section class="resource" id="ablutions">
+  <h2>💧 Les ablutions</h2>
+  <p>Découvre comment accomplir les petites et grandes ablutions selon l'école malikite.</p>
+
+  <div class="sectionhint">
+    <details>
+  <summary>💧 Découvrir le petit wudu</summary>
+    <p>Les 7 obligations des ablutions :</p>
+    <ol>
+      <li>L'intention (An-niyya).</li>
+      <li>Laver le visage.</li>
+      <li>Laver les deux mains et les avant-bras jusqu'aux coudes.</li>
+      <li>Essuyer toute la tête.</li>
+      <li>Laver les deux pieds jusqu'aux chevilles.</li>
+      <li>Respecter l'ordre des obligations.</li>
+      <li>Effectuer les gestes sans interruption prolongée.</li>
+    </ol>
+  </div>
+
+  <div class="sectionhint">
+    <details>
+  <summary>🚿 Découvrir le grand wudu (ghusl)</summary>
+    <p>Le ghusl est le bain rituel qui permet de retrouver l'état de pureté majeure.</p>
+    <ol>
+      <li>Avoir l'intention de faire le ghusl.</li>
+      <li>Faire parvenir l'eau à l'ensemble du corps, sans oublier les cheveux et les endroits difficiles d'accès.</li>
+      <li>Frotter le corps selon les règles de l'école malikite.</li>
+      <li>Veiller à ce que l'eau atteigne toute la peau.</li>
+    </ol></details>
+  </div>
+</section><div class="resourcegrid"><section class="resource" id="dhikr"><h2>📿 Espace dhikr</h2><div class="sectionhint" id="compteurDhikr">
+  <h3>📿 Mon compteur de dhikr</h3>
+
+  <p id="nombreDhikr" style="font-size:42px;font-weight:bold;text-align:center;margin:15px 0">0</p>
+
+  <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+    <button type="button" class="actionlink" id="ajouterDhikr">+1</button>
+    <button type="button" class="actionlink" id="retirerDhikr">−1</button>
+    <button type="button" class="actionlink" id="reinitialiserDhikr">Réinitialiser</button>
+  </div>
+
+  <p style="text-align:center;margin-top:12px">
+    Objectif :
+    <select id="objectifDhikr">
+      <option value="33">33 répétitions</option>
+      <option value="100">100 répétitions</option>
+      <option value="0">Sans objectif</option>
+    </select>
+  </p>
+
+  <p id="progressionDhikr" class="sectionhint" style="text-align:center">
+    Continue à ton rythme.
+  </p>
+</div><p>Un petit moment de rappel à prendre à ton rythme.</p><p><strong>SubhanAllah · Alhamdulillah · Allahu Akbar</strong></p><p class="sectionhint">Tu peux faire ton dhikr après tes prières ou au moment qui te convient.</p></section>
+<section class="resource" id="citation"><h2>✨ Citation du jour</h2><p class="dailyquote" id="dailyQuote">« Chaque petit pas accompli avec sincérité compte. »</p><p class="sectionhint">Un encouragement à méditer chaque jour.</p></section></div>
+<section class="resource" id="coran">
+  <h2>📖 Le Saint Coran</h2>
+  <p>Lis, écoute et découvre les sourates du Coran.</p>
+
+  <div class="setup">
+    <label for="choixSourate">Choisir une sourate :</label>
+    <select id="choixSourate">
+      <option value="">Chargement des sourates...</option>
+    </select>
+  </div>
+
+  <div id="commandesCoran" style="display:none;margin-top:15px">
+    <div class="stylechoices">
+      <button type="button" data-langue="fr" aria-pressed="true">Français</button>
+      <button type="button" data-langue="phon" aria-pressed="false">Phonétique</button>
+      <button type="button" data-langue="ar" aria-pressed="false">Arabe</button>
+    </div>
+
+    <button type="button" id="boutonVersets" class="actionlink" style="margin-top:12px">
+      Masquer les versets
+    </button>
+  </div>
+
+  <div id="contenuCoran" class="sectionhint" style="margin-top:18px">
+    Choisis une sourate pour commencer ta lecture.
+  </div>
+</section><section class="resource" id="mosquees"><h2>📍 Les mosquées près de chez toi</h2><p>Tu pourras rechercher les mosquées autour de ta position et consulter leurs informations avant de t'y rendre.</p><a class="actionlink" href="https://www.google.com/maps/search/?api=1&query=mosqu%C3%A9es+pr%C3%A8s+de+moi" target="_blank" rel="noopener">Trouver des mosquées autour de moi ↗</a><p class="sectionhint">La recherche s'ouvrira dans Google Maps. La version complète pourra proposer une recherche géolocalisée avec ton autorisation.</p></section>
+
+<section class="resource" id="notifications">
+  <h2>🔔 Mes notifications</h2>
+  <p>Choisis les rappels que tu souhaites recevoir.</p>
+
+  <div class="sectionhint">
+    <label>
+      <input type="checkbox" id="notifCalendrier">
+      🌙 Rappel du calendrier
+    </label>
+    <p>Un rappel pour découvrir ta case du jour.</p>
+
+    <label>
+      <input type="checkbox" id="notifPrieres">
+      🕌 Rappel des prières
+    </label>
+
+    <label>
+      <input type="checkbox" id="notifDhikr">
+      📿 Rappel du dhikr
+    </label>
+
+    <label>
+      <input type="checkbox" id="notifDoua">
+      🤲 Invocation du jour
+    </label>
+  </div>
+
+  <button type="button" class="actionlink" id="activerNotifications">
+    🔔 Autoriser les notifications
+  </button>
+
+  <p id="statutNotifications" class="sectionhint">
+    Les notifications ne sont pas encore activées.
+  </p>
+</section>
+<section class="resource" id="apparence"><h2>🎨 Personnaliser l'apparence</h2><p>Choisis l'ambiance qui te plaît. Tu pourras changer de style quand tu le souhaites.</p><div class="stylechoices"><button type="button" data-theme-choice="light" aria-pressed="true">🤍 Crème & doré</button><button type="button" data-theme-choice="night" aria-pressed="false">🌙 Nuit & doré</button></div></section>
+</main>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="eyebrow" id="modalEyebrow">Surprise du jour</div><h2 id="modalTitle"></h2><p id="modalBody"></p><div class="encouragement" id="modalEncouragement"></div><button class="confirm" id="markDone">Marquer comme découvert ✓</button><button class="close" id="close">Fermer</button></div></div>
+<script>
+const items=[
+['Doua','Ô Allah, guide-moi vers ce qui Te plaît, apaise mon cœur et aide-moi à persévérer dans le bien.','Chaque petit pas vers Allah compte. Ne sous-estime jamais les efforts que tu fais aujourd’hui.'],
+['Dhikr','Prends un moment pour dire : SubhanAllah, Alhamdulillah et Allahu Akbar, 33 fois chacun.','Ne te décourage pas. Allah connaît les efforts que personne d’autre ne voit.'],
+['Bonne action','Aide quelqu’un aujourd’hui, même par un geste simple ou une parole gentille.','La sincérité donne de la valeur aux petites actions.'],
+['Rappel','Prends quelques minutes pour lire ou écouter un passage du Coran et réfléchir à son sens.','Avance à ton rythme, avec sincérité et régularité.'],
+['Gratitude','Écris trois bienfaits pour lesquels tu ressens de la gratitude aujourd’hui.','Même dans une journée ordinaire, il existe des raisons de remercier Allah.'],
+['Lien familial','Prends des nouvelles d’un proche et offre-lui un peu de ton temps.','La douceur que tu offres aux autres compte aussi.'],
+['Sadaqa','Si tu le peux, fais une petite sadaqa, ou rends service à quelqu’un.','Un acte discret peut avoir une grande valeur.'],
+['Pardon','Prends un instant pour demander pardon à Allah et réfléchir à ce que tu souhaites améliorer.','Tu as le droit de recommencer et de faire mieux demain.'],
+['Doua','Demande à Allah de te donner une foi sincère, une bonne santé et de faciliter tes affaires.','Confie-Lui tes préoccupations et continue d’avancer.'],
+['Pause spirituelle','Éloigne-toi quelques minutes des distractions et profite d’un moment de calme.','Ton cœur mérite lui aussi du repos et de l’attention.'],
+['Dhikr','Répète doucement : Astaghfirullah, en prenant le temps de penser au sens de ces mots.','Chaque journée est une nouvelle occasion de revenir vers le bien.'],
+['Générosité','Partage quelque chose avec une personne de ton entourage, si tu en as la possibilité.','La générosité ne se mesure pas seulement à ce que l’on donne.'],
+['Coran','Lis quelques versets et découvre leur traduction.','Même quelques minutes consacrées au Coran sont précieuses.'],
+['Respect','Aujourd’hui, fais particulièrement attention à tes paroles et choisis la bienveillance.','La patience et la douceur sont de belles forces.'],
+['Doua','Demande à Allah de protéger les personnes qui te sont chères et de leur accorder le bien.','N’oublie pas d’inclure les autres dans tes invocations.'],
+['Intention','Avant une action du quotidien, renouvelle ton intention de faire le bien.','Une intention sincère peut donner un autre sens à ta journée.'],
+['Gratitude','Remercie une personne qui t’a aidé ou qui compte pour toi.','Exprimer sa gratitude est aussi une manière de semer du bien.'],
+['Dhikr','Prends un moment pour envoyer des prières sur le Prophète Muhammad ﷺ.','Prends le temps de nourrir ta foi, sans te comparer aux autres.'],
+['Réconciliation','Si cela est approprié, fais un pas vers l’apaisement dans une relation.','Choisir la paix demande parfois du courage.'],
+['Doua','Demande à Allah de t’accorder la constance dans tes prières et tes bonnes actions.','La constance se construit un jour après l’autre.'],
+['Bonne action','Fais une tâche à la maison sans qu’on ait besoin de te le demander.','Le bien commence souvent tout près de nous.'],
+['Méditation','Pense à une qualité que tu aimerais développer et choisis un petit pas concret.','Tu peux grandir sans être dure avec toi-même.'],
+['Coran','Choisis un verset, lis son explication et garde une idée à méditer.','Un rappel compris et mis en pratique peut t’accompagner longtemps.'],
+['Doua','Demande à Allah de pardonner tes erreurs et de guider tes choix.','Ne laisse pas une difficulté te faire oublier l’espoir.'],
+['Partage','Offre un sourire, une parole encourageante ou un peu de ton temps.','Tu peux être une source de réconfort autour de toi.'],
+['Dhikr','Répète : La hawla wa la quwwata illa billah, en méditant sur son sens.','Quand une chose te semble difficile, rappelle-toi de demander l’aide d’Allah.'],
+['Prière','Prépare un endroit calme et prends le temps d’accomplir tes prières avec attention.','Chaque retour vers la prière est une belle occasion de repartir.'],
+['Générosité','Pense à une personne qui traverse une période difficile et aide-la si tu le peux.','La compassion rend les liens plus forts.'],
+['Bilan','Repense à ce que ce mois t’a appris et choisis une bonne habitude à poursuivre.','Ce que tu as commencé pendant Ramadan peut continuer après Ramadan.'],
+['Cadeau','Tu es arrivée au dernier jour du calendrier ! Fais une doua avec tes propres mots et célèbre les efforts accomplis. Qu’Allah accepte ton jeûne, tes prières et tes bonnes actions.','Qu’Allah fasse de ce Ramadan un nouveau départ rempli de foi, de paix et de lumière. Continue à avancer, un jour à la fois.']
+];
+const order=[12,3,25,8,19,1,27,14,5,22,10,30,17,6,24,2,15,28,9,20,4,26,13,7,23,11,18,29,16,21];
+const $=id=>document.getElementById(id);let selected=null;const key='noor-demo-start';
+const quotes=['Chaque petit pas accompli avec sincérité compte.','Ne te compare pas aux autres : avance avec sincérité et douceur.','Même une petite bonne action peut illuminer ta journée.','Prends le temps de nourrir ta foi, un jour à la fois.','Après une difficulté, il reste toujours une possibilité de recommencer.'];
+const quoteDay=Math.max(0,day()-1);$('dailyQuote').textContent='« '+quotes[quoteDay%quotes.length]+' »';
+document.querySelectorAll('[data-theme-choice]').forEach(btn=>btn.addEventListener('click',()=>{document.body.dataset.theme=btn.dataset.themeChoice;$('apparence').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));}));
+function start(){return new Date(($('startDate').value||'2027-02-08')+'T00:00:00')}
+function day(){const now=new Date();const s=start();return Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-s)/86400000)+1}
+function opened(){try{return JSON.parse(localStorage.getItem('noor-demo-opened')||'[]')}catch{return []}}
+function save(a){localStorage.setItem('noor-demo-opened',JSON.stringify(a))}
+function render(){const today=day(),done=opened();$('calendar').innerHTML='';order.forEach(n=>{const b=document.createElement('button');b.className='door';b.type='button';b.textContent=n;if(done.includes(n)){b.classList.add('done');const t=document.createElement('span');t.className='tick';t.textContent='✓ Découvert';b.append(t)}else if(n>today){b.classList.add('locked');const l=document.createElement('span');l.className='lock';l.textContent='🔒';b.append(l);b.disabled=true;b.setAttribute('aria-label','Case '+n+' verrouillée')}else if(today<1){b.classList.add('locked');b.disabled=true}else{b.setAttribute('aria-label','Ouvrir la case '+n)}b.addEventListener('click',()=>openDoor(n));$('calendar').append(b)});$('progressText').textContent=done.length+' surprise'+(done.length>1?'s':'')+' découverte'+(done.length>1?'s':'');$('bar').style.width=(done.length/30*100)+'%'}
+function openDoor(n){if(n>day())return;selected=n;const x=items[n-1];$('modalEyebrow').textContent='Jour '+n+' · '+x[0];$('modalTitle').textContent=n===30?'Ta dernière surprise':'Ton rappel du jour';$('modalBody').textContent=x[1];$('modalEncouragement').textContent=x[2];$('markDone').style.display=opened().includes(n)?'none':'inline-block';$('overlay').classList.add('show')}
+$('markDone').onclick=()=>{const a=opened();if(!a.includes(selected))a.push(selected);save(a);$('overlay').classList.remove('show');render()};$('close').onclick=()=>$('overlay').classList.remove('show');$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))$('overlay').classList.remove('show')});$('startDate').value=localStorage.getItem(key)||'2027-02-08';$('startDate').addEventListener('change',()=>{localStorage.setItem(key,$('startDate').value);render()});render();
+// ===== SECTION CORAN =====
+
+const noorSelect = document.getElementById("choixSourate");
+const noorContenu = document.getElementById("contenuCoran");
+const noorCommandes = document.getElementById("commandesCoran");
+const noorBoutonVersets = document.getElementById("boutonVersets");
+
+let noorSourate = null;
+let noorLangue = "fr";
+let noorVersetsVisibles = true;
+let noorDonneesCoran = null;
+
+async function noorChargerSourates() {
+  try {
+    const reponse = await fetch("https://api.alquran.cloud/v1/surah");
+    const resultat = await reponse.json();
+
+    if (resultat.code !== 200) throw new Error();
+
+    noorSelect.innerHTML = '<option value="">Choisir une sourate</option>';
+
+    resultat.data.forEach(sourate => {
+      const option = document.createElement("option");
+      option.value = sourate.number;
+      option.textContent =
+        sourate.number + " — " + sourate.englishName +
+        " (" + sourate.name + ")";
+      noorSelect.appendChild(option);
+    });
+  } catch (erreur) {
+    noorSelect.innerHTML =
+      '<option value="">Impossible de charger les sourates</option>';
+  }
+}
+
+async function noorAfficherSourate(numero) {
+  noorContenu.textContent = "Chargement de la sourate...";
+
+  try {
+    const reponse = await fetch(
+      "https://api.alquran.cloud/v1/surah/" +
+      numero +
+      "/editions/quran-uthmani,fr.hamidullah,en.transliteration"
+    );
+
+    const resultat = await reponse.json();
+
+    if (resultat.code !== 200) throw new Error();
+
+    noorSourate = Number(numero);
+    noorDonneesCoran = resultat.data;
+    noorCommandes.style.display = "block";
+
+    noorAfficherContenu();
+  } catch (erreur) {
+    noorContenu.textContent =
+      "Le chargement a échoué. Vérifie ta connexion et réessaie.";
+  }
+}
+
+function noorAfficherContenu() {
+  if (!noorDonneesCoran) return;
+
+  const arabe = noorDonneesCoran[0];
+  const francais = noorDonneesCoran[1];
+  const phonetique = noorDonneesCoran[2];
+
+  const sourate = arabe;
+  noorContenu.innerHTML = "";
+
+  const titre = document.createElement("h3");
+  titre.textContent = sourate.name + " — " + sourate.englishName;
+  noorContenu.appendChild(titre);
+
+  const info = document.createElement("p");
+  info.textContent =
+    sourate.numberOfAyahs + " versets · " + sourate.revelationType;
+  noorContenu.appendChild(info);
+
+  const audio = document.createElement("audio");
+  audio.controls = true;
+  audio.style.width = "100%";
+  audio.style.margin = "12px 0";
+  audio.src =
+    "https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/" +
+    noorSourate + ".mp3";
+  noorContenu.appendChild(audio);
+
+  const liste = document.createElement("div");
+  liste.style.display = noorVersetsVisibles ? "grid" : "none";
+  liste.style.gap = "12px";
+
+  arabe.ayahs.forEach((verset, index) => {
+    const carte = document.createElement("div");
+    carte.className = "sectionhint";
+    carte.style.padding = "15px";
+    carte.style.border = "1px solid var(--sand)";
+    carte.style.borderRadius = "12px";
+    carte.style.background = "var(--white)";
+
+    const numero = document.createElement("strong");
+    numero.textContent = "Verset " + verset.numberInSurah;
+    carte.appendChild(numero);
+
+    const texte = document.createElement("p");
+    texte.style.fontSize = "19px";
+    texte.style.lineHeight = "1.9";
+    texte.style.color = "var(--ink)";
+    texte.style.whiteSpace = "pre-wrap";
+
+    if (noorLangue === "ar") {
+      texte.dir = "rtl";
+      texte.textContent = verset.text;
+    } else if (noorLangue === "phon") {
+      texte.textContent = phonetique.ayahs[index].text;
+    } else {
+      texte.textContent = francais.ayahs[index].text;
+    }
+
+    carte.appendChild(texte);
+    liste.appendChild(carte);
+  });
+
+  noorContenu.appendChild(liste);
+
+  const navigation = document.createElement("div");
+  navigation.style.display = "flex";
+  navigation.style.justifyContent = "space-between";
+  navigation.style.gap = "10px";
+  navigation.style.marginTop = "18px";
+
+  const precedent = document.createElement("button");
+  precedent.className = "actionlink";
+  precedent.textContent = "← Précédente";
+  precedent.disabled = noorSourate === 1;
+  precedent.onclick = () => {
+    noorSelect.value = noorSourate - 1;
+    noorAfficherSourate(noorSourate - 1);
+  };
+
+  const suivant = document.createElement("button");
+  suivant.className = "actionlink";
+  suivant.textContent = "Suivante →";
+  suivant.disabled = noorSourate === 114;
+  suivant.onclick = () => {
+    noorSelect.value = noorSourate + 1;
+    noorAfficherSourate(noorSourate + 1);
+  };
+
+  navigation.append(precedent, suivant);
+  noorContenu.appendChild(navigation);
+}
+
+noorSelect.addEventListener("change", () => {
+  if (noorSelect.value) {
+    noorAfficherSourate(noorSelect.value);
+  }
+});
+
+document.querySelectorAll("[data-langue]").forEach(bouton => {
+  bouton.addEventListener("click", () => {
+    noorLangue = bouton.dataset.langue;
+
+    document.querySelectorAll("[data-langue]").forEach(b => {
+      b.setAttribute("aria-pressed", String(b === bouton));
+    });
+
+    noorAfficherContenu();
+  });
+});
+
+noorBoutonVersets.addEventListener("click", () => {
+  noorVersetsVisibles = !noorVersetsVisibles;
+  noorBoutonVersets.textContent = noorVersetsVisibles
+    ? "Masquer les versets"
+    : "Afficher les versets";
+
+  noorAfficherContenu();
+});
+
+noorChargerSourates();
+// HORAIRES DE PRIÈRE
+async function noorChargerHoraires(latitude, longitude, ville) {
+  const statut = document.getElementById("statutPrieres");
+  statut.textContent = "Chargement des horaires pour " + ville + "…";
+
+  try {
+    const maintenant = new Date();
+    const date = `${maintenant.getDate()}-${maintenant.getMonth()+1}-${maintenant.getFullYear()}`;
+
+    const url = `https://api.aladhan.com/v1/timings/${date}?latitude=${latitude}&longitude=${longitude}&method=${document.getElementById("methodePriere").value}`;
+    const reponse = await fetch(url);
+    const resultat = await reponse.json();
+
+    if (resultat.code !== 200) throw new Error();
+
+    const horaires = resultat.data.timings;
+
+    document.getElementById("heureFajr").textContent = horaires.Fajr;
+    document.getElementById("heureDhuhr").textContent = horaires.Dhuhr;
+    document.getElementById("heureAsr").textContent = horaires.Asr;
+    document.getElementById("heureMaghrib").textContent = horaires.Maghrib;
+    document.getElementById("heureIsha").textContent = horaires.Isha;
+
+    statut.textContent = "Horaires calculés pour " + ville;
+  } catch (erreur) {
+    statut.textContent = "Impossible de charger les horaires. Réessaie plus tard.";
+  }
+}
+
+document.getElementById("localiserPrieres").addEventListener("click", () => {
+  const statut = document.getElementById("statutPrieres");
+
+  if (!navigator.geolocation) {
+    statut.textContent = "La localisation n'est pas disponible sur ce navigateur.";
+    return;
+  }
+
+  statut.textContent = "Recherche de ta position…";
+
+  navigator.geolocation.getCurrentPosition(
+    position => {
+      noorChargerHoraires(
+        position.coords.latitude,
+        position.coords.longitude,
+        "ta position"
+      );
+    },
+    () => {
+      statut.textContent = "Localisation refusée ou indisponible. Tu peux saisir ta ville.";
+    }
+  );
+});
+
+document.getElementById("chercherPrieres").addEventListener("click", async () => {
+  const ville = document.getElementById("villePrieres").value.trim();
+  const statut = document.getElementById("statutPrieres");
+
+  if (!ville) {
+    statut.textContent = "Écris d'abord le nom d'une ville.";
+    return;
+  }
+
+  statut.textContent = "Recherche de " + ville + "…";
+
+  try {
+    const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(ville)}&count=1&language=fr&format=json`;
+    const reponse = await fetch(url);
+    const resultat = await reponse.json();
+
+    if (!resultat.results || resultat.results.length === 0) {
+      statut.textContent = "Ville introuvable. Vérifie l'orthographe.";
+      return;
+    }
+
+    const lieu = resultat.results[0];
+
+    noorChargerHoraires(
+      lieu.latitude,
+      lieu.longitude,
+      lieu.name + (lieu.country ? ", " + lieu.country : "")
+    );
+  } catch (erreur) {
+    statut.textContent = "Impossible de rechercher cette ville. Réessaie.";
+  }
+});
+// COMPTEUR DE DHIKR
+
+
+// NOTIFICATIONS
+const boutonNotifications = document.getElementById("activerNotifications");
+const statutNotifications = document.getElementById("statutNotifications");
+
+const choixNotifications = [
+  "notifCalendrier",
+  "notifPrieres",
+  "notifDhikr",
+  "notifDoua"
+];
+
+// Restaurer les préférences enregistrées
+choixNotifications.forEach(id => {
+  const caseNotif = document.getElementById(id);
+  caseNotif.checked = localStorage.getItem(id) === "true";
+
+  caseNotif.addEventListener("change", () => {
+    localStorage.setItem(id, caseNotif.checked);
+  });
+});
+
+// Demander l'autorisation
+boutonNotifications.addEventListener("click", async () => {
+  if (!("Notification" in window)) {
+    statutNotifications.textContent =
+      "Ton navigateur ne prend pas en charge les notifications.";
+    return;
+  }
+
+  const permission = await Notification.requestPermission();
+
+  if (permission === "granted") {
+    statutNotifications.textContent =
+      "MashaAllah ! Les notifications sont autorisées sur cet appareil.";
+
+    new Notification("30 jours de Noor 🌙", {
+      body: "Tes notifications sont activées !"
+    });
+  } else {
+    statutNotifications.textContent =
+      "Les notifications n'ont pas été autorisées.";
+  }
+});
+
+
+let nombreDhikr = 0;
+
+const affichageDhikr = document.getElementById("nombreDhikr");
+const progressionDhikr = document.getElementById("progressionDhikr");
+const objectifDhikr = document.getElementById("objectifDhikr");
+
+function actualiserDhikr() {
+  affichageDhikr.textContent = nombreDhikr;
+
+  const objectif = Number(objectifDhikr.value);
+
+  if (objectif === 0) {
+    progressionDhikr.textContent = "Continue à ton rythme.";
+  } else if (nombreDhikr >= objectif) {
+    progressionDhikr.textContent = "MashaAllah ! Objectif atteint !";
+  } else {
+    progressionDhikr.textContent =
+      nombreDhikr + " / " + objectif + " répétitions";
+  }
+}
+
+document.getElementById("ajouterDhikr").addEventListener("click", () => {
+  nombreDhikr++;
+  actualiserDhikr();
+});
+
+document.getElementById("retirerDhikr").addEventListener("click", () => {
+  if (nombreDhikr > 0) {
+    nombreDhikr--;
+    actualiserDhikr();
+  }
+});
+
+document.getElementById("reinitialiserDhikr").addEventListener("click", () => {
+  nombreDhikr = 0;
+  actualiserDhikr();
+});
+
+objectifDhikr.addEventListener("change", actualiserDhikr);
+
+actualiserDhikr();
+</script></body></html>
